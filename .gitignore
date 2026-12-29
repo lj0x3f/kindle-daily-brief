@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Kindle Daily Brief: holds your API key, mail password and Kindle addresses
+/config/application.yml
+.idea/
+*.iml

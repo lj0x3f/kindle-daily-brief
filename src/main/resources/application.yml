@@ -1,0 +1,74 @@
+# Built-in defaults. Put your own values in config/application.yml, which overrides these.
+spring:
+  application:
+    name: kindle-daily-brief
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5434/brief
+    username: brief
+    password: brief
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 15000
+      mail.smtp.timeout: 60000
+      mail.smtp.writetimeout: 60000
+
+server:
+  # The API has no login yet, so only this machine may call it.
+  address: 127.0.0.1
+  port: 8080
+
+brief:
+  schedule:
+    enabled: true
+    time: "07:00"
+    zone: America/New_York
+    max-attempts: 3
+    retry-delay: 15m
+  llm:
+    api-key: ""
+    base-url: ""
+    model: claude-opus-5-6
+    effort: medium
+    max-tokens: 16000
+    fallbacks: true
+  content:
+    title: Daily Brief
+    stories: 8
+    words: 8
+    history-days: 7
+  delivery:
+    from: ""
+    recipients: []
+  feeds:
+    max-items-per-feed: 15
+    news-max-age: 36h
+    commentary-max-age: 72h
+    news:
+      - { name: BBC World, url: "https://feeds.bbci.co.uk/news/world/rss.xml" }
+      - { name: BBC Business, url: "https://feeds.bbci.co.uk/news/business/rss.xml" }
+      - { name: BBC Technology, url: "https://feeds.bbci.co.uk/news/technology/rss.xml" }
+      - { name: NPR, url: "https://feeds.npr.org/1001/rss.xml" }
+      - { name: The New York Times, url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml" }
+      - { name: The Guardian, url: "https://www.theguardian.com/world/rss" }
+      - { name: Al Jazeera, url: "https://www.aljazeera.com/xml/rss/all.xml" }
+      - { name: CNBC, url: "https://www.cnbc.com/id/100003114/device/rss/rss.html" }
+      - { name: Deutsche Welle, url: "https://rss.dw.com/rdf/rss-en-all" }
+    commentary:
+      - { name: The New York Times Opinion, url: "https://rss.nytimes.com/services/xml/rss/nyt/Opinion.xml" }
+      - { name: The Guardian Opinion, url: "https://www.theguardian.com/commentisfree/rss" }
+      - { name: The Washington Post Opinions, url: "https://feeds.washingtonpost.com/rss/opinions" }
+      - { name: The Wall Street Journal Opinion, url: "https://feeds.content.dowjones.io/public/rss/RSSOpinion" }
+      - { name: The Hill Opinion, url: "https://thehill.com/opinion/feed/" }
+      - { name: The Atlantic, url: "https://www.theatlantic.com/feed/all/" }
+      - { name: Vox, url: "https://www.vox.com/rss/index.xml" }
+      - { name: Foreign Policy, url: "https://foreignpolicy.com/feed/" }
+      - { name: Project Syndicate, url: "https://www.project-syndicate.org/rss" }
+      - { name: The Conversation, url: "https://theconversation.com/global/articles.atom" }

@@ -1,0 +1,39 @@
+# Copy this file to config/application.yml and fill it in.
+# config/application.yml is git-ignored because it holds secrets.
+# Restart the app after a change. Every setting and its default: src/main/resources/application.yml
+
+brief:
+  schedule:
+    time: "07:00"            # keep the quotes
+    zone: America/New_York
+
+  llm:
+    api-key: ""              # from https://platform.claude.com
+    model: claude-opus-5-6
+    effort: medium           # low | medium | high | xhigh | max
+    # base-url: https://...  # only for a gateway that speaks the Claude Messages API
+    # fallbacks: false       # turn off for Haiku models, or a gateway that rejects it
+
+  content:
+    stories: 8
+    words: 8
+
+  delivery:
+    # Must be on the "Approved Personal Document E-mail List" of every Kindle account below.
+    from: you@gmail.com
+    recipients:
+      - your-name_123@kindle.com
+      # - second-device@kindle.com
+
+  # To change the sources, copy the whole news or commentary list from the
+  # defaults: a list here replaces the default one, it is not merged.
+  # feeds:
+  #   news:
+  #     - { name: BBC World, url: "https://feeds.bbci.co.uk/news/world/rss.xml" }
+
+spring:
+  mail:                      # Gmail shown; any SMTP server works
+    host: smtp.gmail.com
+    port: 587
+    username: you@gmail.com
+    password: ""             # a Gmail app password, not your normal password
